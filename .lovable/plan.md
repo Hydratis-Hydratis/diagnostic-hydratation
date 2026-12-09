@@ -1,15 +1,18 @@
-# Corriger l'arrivée en anglais depuis hydratis.co/en-gb/
+# Corriger l'affichage anglais sur hydratis.co/en-gb/
 
-## Cause
-Quand un visiteur clique depuis `hydratis.co/en-gb/...` vers le diagnostic (autre site), les navigateurs modernes ne transmettent que l'adresse du site d'origine (`https://www.hydratis.co/`), sans le `/en-gb/`. La détection par provenance ne peut donc jamais voir qu'il vient de la version anglaise : il tombe en français. De plus, un ancien choix « FR » mémorisé dans le navigateur passe avant la provenance.
+## Cause (vérifiée)
+La page anglaise `https://www.hydratis.co/en-gb/pages/hydration-assessment-hydratis` intègre le diagnostic dans un cadre (iframe) dont l'adresse est `https://diagnostic.hydratis.app/` — la même que la version française. Dans un cadre venant d'un autre site, les navigateurs ne transmettent que `https://www.hydratis.co/`, sans le `/en-gb/`. Le diagnostic ne peut donc pas savoir qu'il est sur la page anglaise et s'affiche en français.
 
 ## Solution
-1. **Lien du site anglais (indispensable, côté Shopify)** : sur la version `/en-gb/` de hydratis.co, faire pointer le bouton vers `https://diagnostic.hydratis.app/en-gb` (au lieu de l'adresse actuelle). Cette adresse force l'anglais à 100 %, quel que soit le navigateur. Le lien du site français ne change pas.
-2. **Option de secours dans le diagnostic** : accepter aussi `?lang=en` (déjà pris en charge) pour les liens où l'on ne peut pas modifier le chemin.
-3. **Garder la langue pendant le parcours** : quand l'adresse contient `/en-gb`, mémoriser « EN » pour que l'anglais reste actif même si la page se recharge sans `/en-gb`.
-4. **Vérifier la version en ligne** : republier l'app, puis tester `diagnostic.hydratis.app/en-gb` et `diagnostic-hydratation.lovable.app/en-gb` dans une fenêtre privée → accueil en anglais (« Start my diagnostic »).
+1. **Modifier l'adresse du cadre sur la page anglaise (côté Shopify, à faire par vous)** : remplacer
+   `<iframe src="https://diagnostic.hydratis.app/" ...>`
+   par
+   `<iframe src="https://diagnostic.hydratis.app/en-gb" ...>`
+   uniquement sur la page `/en-gb/`. La page française reste inchangée. Cette adresse force l'anglais à 100 %.
+2. **Dans le diagnostic** : quand l'adresse contient `/en-gb`, l'anglais l'emporte toujours, même si « FR » a été choisi avant, et reste actif pendant tout le parcours.
+3. **Republier l'app**, puis vérifier `https://diagnostic.hydratis.app/en-gb` en fenêtre privée → « Start my diagnostic ».
 
 ## Détails techniques
-- `src/lib/language.ts` : inchangé pour la priorité (chemin `/en-gb` > choix mémorisé > provenance > navigateur). Ajouter dans `src/lib/i18n.ts` : si le chemin commence par `/en-gb` ou `/en`, écrire `hydratis_lang=en` dans le stockage local.
+- `src/lib/i18n.ts` : si le chemin commence par `/en-gb` ou `/en`, enregistrer `hydratis_lang=en` dans le stockage local (le chemin a déjà priorité dans `detectLanguage`).
 - Test ajouté dans `src/test/language.test.ts` : `/en-gb` l'emporte sur un choix « fr » mémorisé.
-- Les custom domains servent déjà l'app en mode SPA : la route `/en-gb/*` existe dans `App.tsx`.
+- Le menu de la page anglaise pointe aussi vers la page française `/pages/diagnostic-hydratation-hydratis` : à corriger côté Shopify si souhaité.
