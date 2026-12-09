@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { currentLang } from "@/lib/i18n";
 
 // Storage key for diagnostic ID
 const DIAGNOSTIC_ID_KEY = "hydratis_diagnostic_id";
@@ -40,6 +41,7 @@ export async function ensureDiagnosticId(): Promise<string> {
       diagnostic_data: trackingData as any,
       status: "started",
       user_agent: navigator.userAgent,
+      language: currentLang,
     };
 
     const { error } = await supabase.from("diagnostics").insert(payload as any);

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 interface ColorScaleSelectorProps {
   value?: string;
@@ -49,7 +50,7 @@ export const ColorScaleSelector = ({ value, onSelect }: ColorScaleSelectorProps)
               style={{ backgroundColor: option.color }}
             />
             <span className="text-[9px] sm:text-[10px] text-center text-foreground/70 font-medium leading-tight">
-              {option.label}
+              {t(option.label)}
             </span>
           </button>
         ))}

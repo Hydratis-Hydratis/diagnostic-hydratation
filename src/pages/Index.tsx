@@ -7,6 +7,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import logoHydratis from "@/assets/logo-hydratis.png";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { HelpChatWidget } from "@/components/HelpChatWidget";
+import { t } from "@/lib/i18n";
+import { LanguageToggle } from "@/components/LanguageToggle";
 interface ProgressState {
   current: number;
   total: number;
@@ -37,24 +39,25 @@ const Index = () => {
   return <div className="h-dvh bg-background flex flex-col overflow-hidden">
       {/* Header Sticky */}
       <header className={cn("sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/50", "transition-all duration-300")}>
+        <LanguageToggle />
         {/* Brand Section - Ultra compact on mobile when showing progress, text-based on results */}
         <div className={cn("bg-gradient-to-b from-primary/15 to-transparent text-center transition-all duration-300", showResults || showProgress ? "py-2 sm:py-3 px-4" : "py-6 sm:py-8 px-4")}>
           {showResults ? <>
-              <img src={logoHydratis} alt="Hydratis - Optimise l'hydratation" className="mx-auto h-8 sm:h-10" />
+              <img src={logoHydratis} alt={t("Hydratis - Optimise l'hydratation")} className="mx-auto h-8 sm:h-10" />
               <p className="text-[10px] sm:text-xs text-foreground/70">
-                Diagnostic d'Hydratation
+                {t("Diagnostic d'Hydratation")}
               </p>
             </> : <>
               
               {!showProgress && <>
                   <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-foreground mb-2 sm:mb-3">
-                    Diagnostic d'Hydratation
+                    {t("Diagnostic d'Hydratation")}
                   </h2>
                   <p className="text-xs sm:text-sm md:text-base text-foreground/70 max-w-md mx-auto">
-                    Obtiens ton résultat d'hydratation et des conseils personnalisés en répondant à quelques questions en 3 minutes top chrono !
+                    {t("Obtiens ton résultat d'hydratation et des conseils personnalisés en répondant à quelques questions en 3 minutes top chrono !")}
                   </p>
                 </>}
-              {showProgress && <p className="text-[10px] sm:text-xs text-foreground/70 hidden sm:block">Diagnostic d'Hydratation</p>}
+              {showProgress && <p className="text-[10px] sm:text-xs text-foreground/70 hidden sm:block">{t("Diagnostic d'Hydratation")}</p>}
             </>}
         </div>
 
@@ -66,12 +69,12 @@ const Index = () => {
               </div>
               {canRestart && <Tooltip>
                   <TooltipTrigger asChild>
-                    <button onClick={handleRestartClick} className="p-1.5 text-muted-foreground hover:text-primary hover:bg-accent rounded-full transition-colors ml-2" aria-label="Recommencer le diagnostic">
+                    <button onClick={handleRestartClick} className="p-1.5 text-muted-foreground hover:text-primary hover:bg-accent rounded-full transition-colors ml-2" aria-label={t("Recommencer le diagnostic")}>
                       <RotateCcw className="w-4 h-4" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
-                    <p>Recommencer</p>
+                    <p>{t("Recommencer")}</p>
                   </TooltipContent>
                 </Tooltip>}
             </div>
@@ -89,21 +92,21 @@ const Index = () => {
 
       {/* Footer */}
       <footer className="py-4 px-4 pb-safe text-center text-xs text-muted-foreground border-t border-border/50">
-        Diagnostic d'hydratation - Prends soin de toi 💙
+        {t("Diagnostic d'hydratation - Prends soin de toi 💙")}
       </footer>
 
       {/* Dialog de confirmation pour recommencer */}
       <AlertDialog open={showRestartDialog} onOpenChange={setShowRestartDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Recommencer le diagnostic ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("Recommencer le diagnostic ?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Ta progression sera perdue. Es-tu sûr de vouloir recommencer ?
+              {t("Ta progression sera perdue. Es-tu sûr de vouloir recommencer ?")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Non</AlertDialogCancel>
-            <AlertDialogAction onClick={handleConfirmRestart}>Oui</AlertDialogAction>
+            <AlertDialogCancel>{t("Non")}</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmRestart}>{t("Oui")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

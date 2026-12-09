@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { DiagnosticData } from "@/types/diagnostic";
 import type { HydrationResult } from "@/lib/hydrationCalculator";
+import { currentLang } from "@/lib/i18n";
 
 export async function upsertDiagnosticProgress(params: {
   diagnosticId: string;
@@ -18,6 +19,7 @@ export async function upsertDiagnosticProgress(params: {
         sexe: diagnosticData.sexe || null,
         email: diagnosticData.email || null,
         first_name: diagnosticData.firstName || null,
+        language: currentLang,
       },
     },
   });
@@ -97,6 +99,7 @@ export async function upsertDiagnosticCompletion(params: {
         nb_pastilles_exercice: results.nb_pastilles_exercice,
         nb_pastilles_total: results.nb_pastilles_basal + results.nb_pastilles_exercice,
         hydra_rank: hydraRank,
+        language: currentLang,
       },
     },
   });

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Slider } from "@/components/ui/slider";
+import { t } from "@/lib/i18n";
 
 interface TranspirationScaleProps {
   value?: string;
@@ -41,7 +42,7 @@ export const TranspirationScale = ({ value, onSelect }: TranspirationScaleProps)
   return (
     <div className="mb-4 px-2 animate-in fade-in slide-in-from-bottom-2 duration-300">
       <p className="text-xs uppercase tracking-wide mb-4 px-2" style={{ color: 'hsl(var(--chat-timestamp))' }}>
-        Sélectionne ton niveau de transpiration
+        {t("Sélectionne ton niveau de transpiration")}
       </p>
       
       <div className="px-4 py-6">
@@ -49,7 +50,7 @@ export const TranspirationScale = ({ value, onSelect }: TranspirationScaleProps)
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 border-2 border-primary">
             <span className="text-2xl font-bold text-primary">{selectedValue}</span>
           </div>
-          <span className="text-sm font-medium text-foreground">{transpirationLabels[selectedValue]}</span>
+          <span className="text-sm font-medium text-foreground">{t(transpirationLabels[selectedValue])}</span>
         </div>
         
         <Slider
@@ -62,8 +63,8 @@ export const TranspirationScale = ({ value, onSelect }: TranspirationScaleProps)
         />
         
         <div className="flex justify-between mt-4 px-1">
-          <span className="text-xs text-muted-foreground">0 (pas du tout)</span>
-          <span className="text-xs text-muted-foreground">10 (extrême)</span>
+          <span className="text-xs text-muted-foreground">{t("0 (pas du tout)")}</span>
+          <span className="text-xs text-muted-foreground">{t("10 (extrême)")}</span>
         </div>
       </div>
     </div>

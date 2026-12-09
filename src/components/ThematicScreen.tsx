@@ -12,6 +12,7 @@ import { SportSelector, Sport } from "./SportSelector";
 import { User, Baby } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { updateLastSeenQuestion } from "@/lib/saveDiagnostic";
+import { t } from "@/lib/i18n";
 
 const parseQuestionText = (text: string) => {
   const hintMatch = text.match(/\n\n(💡.+)$/s);
@@ -174,7 +175,9 @@ export const ThematicScreen = ({
     const cleanText = question.text.replace(/\*\*.*?\*\*\n\n/g, '')
       .replace(/^.*?Pour commencer, es-tu\.\.\.$/m, 'Es-tu...');
     
-    const { mainText, hint } = parseQuestionText(cleanText);
+    const parsed = parseQuestionText(cleanText);
+    const mainText = t(parsed.mainText);
+    const hint = parsed.hint ? t(parsed.hint) : null;
 
     switch (question.type) {
       case "options":
@@ -212,7 +215,7 @@ export const ThematicScreen = ({
                     <RadioGroupItem value={option} id={`${question.id}-${idx}`} />
                     <span className="flex-1 font-normal flex items-center gap-2">
                       {icon}
-                      {option}
+                      {t(option)}
                     </span>
                   </label>
                 );
@@ -236,7 +239,7 @@ export const ThematicScreen = ({
             <Input 
               id={question.id} 
               type={question.inputType || "text"} 
-              placeholder={question.placeholder} 
+              placeholder={question.placeholder ? t(question.placeholder) : undefined} 
               value={answers[question.id] as string || ""} 
               onChange={e => {
                 trackQuestion(question.id);
@@ -377,7 +380,7 @@ export const ThematicScreen = ({
           {/* Marketing consent mention - only show on email step */}
           {visibleQuestions.some(q => q.id === "email") && (
             <p className="text-xs text-muted-foreground italic text-center">
-              En continuant, vous acceptez de recevoir des emails marketing de la part d'Hydratis.
+              {t("En continuant, vous acceptez de recevoir des emails marketing de la part d'Hydratis.")}
             </p>
           )}
 
@@ -388,7 +391,7 @@ export const ThematicScreen = ({
             size="lg" 
             disabled={!canSubmit}
           >
-            Continuer
+            {t("Continuer")}
           </Button>
         </form>
       </div>
@@ -402,7 +405,7 @@ export const ThematicScreen = ({
           size="lg" 
           disabled={!canSubmit}
         >
-          Continuer
+          {t("Continuer")}
         </Button>
       </div>
     </div>

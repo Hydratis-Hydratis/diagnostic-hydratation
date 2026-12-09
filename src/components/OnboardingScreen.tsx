@@ -1,4 +1,5 @@
 import { Button } from "./ui/button";
+import { t } from "@/lib/i18n";
 
 interface OnboardingScreenProps {
   onStart: () => void;
@@ -18,7 +19,7 @@ export const OnboardingScreen = ({
             size="lg"
             className="w-full sm:w-auto px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all touch-target touch-active touch-manipulation"
           >
-            🚀 Commencer mon diagnostic
+            {t("🚀 Commencer mon diagnostic")}
           </Button>
         </div>
       </div>
@@ -26,7 +27,7 @@ export const OnboardingScreen = ({
       {/* Ce que tu vas obtenir */}
       <div className="p-6 bg-card rounded-2xl border border-border shadow-sm">
         <h3 className="text-lg font-semibold text-foreground mb-4 text-center">
-          🎁 Ce que tu vas obtenir
+          {t("🎁 Ce que tu vas obtenir")}
         </h3>
 
         <ul className="space-y-3">
@@ -41,7 +42,7 @@ export const OnboardingScreen = ({
               className="flex items-center gap-3 p-3 rounded-xl bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20"
             >
               <span className="text-primary">✓</span>
-              <span className="text-sm sm:text-base text-foreground">{item}</span>
+              <span className="text-sm sm:text-base text-foreground">{t(item)}</span>
             </li>
           ))}
         </ul>
@@ -49,7 +50,7 @@ export const OnboardingScreen = ({
 
       {/* Mention RGPD discrète */}
       <p className="text-center text-xs text-muted-foreground mt-6 px-4">
-        En continuant, vous acceptez de recevoir des emails marketing de la part d'Hydratis.
+        {t("En continuant, vous acceptez de recevoir des emails marketing de la part d'Hydratis.")}
       </p>
     </div>
   );

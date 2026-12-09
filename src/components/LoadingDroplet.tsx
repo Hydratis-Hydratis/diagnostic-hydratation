@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { t } from "@/lib/i18n";
 
 interface LoadingDropletProps {
   onComplete: () => void;
@@ -7,7 +8,7 @@ interface LoadingDropletProps {
 
 export const LoadingDroplet = ({ onComplete, duration = 2500 }: LoadingDropletProps) => {
   const [progress, setProgress] = useState(0);
-  const [statusText, setStatusText] = useState("Calcul de ton diagnostic...");
+  const [statusText, setStatusText] = useState(t("Calcul de ton diagnostic..."));
 
   useEffect(() => {
     const startTime = Date.now();
@@ -20,7 +21,7 @@ export const LoadingDroplet = ({ onComplete, duration = 2500 }: LoadingDropletPr
       
       // Change status text at 50%
       if (newProgress >= 50 && newProgress < 100) {
-        setStatusText("Préparation de tes résultats...");
+        setStatusText(t("Préparation de tes résultats..."));
       }
       
       if (newProgress < 100) {

@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
     }
 
     // Fetch ALL diagnostics with pagination
-    const data = await fetchAll("diagnostics", "score, sexe, age, sport, hydra_rank, created_at, status, diagnostic_data, user_agent, first_name, email, ecart_hydratation_ml, nb_pastilles_total, last_seen_step, last_seen_question");
+    const data = await fetchAll("diagnostics", "score, sexe, age, sport, hydra_rank, created_at, status, diagnostic_data, user_agent, first_name, email, ecart_hydratation_ml, nb_pastilles_total, last_seen_step, last_seen_question, language");
     const now = new Date();
     const todayStr = now.toISOString().split("T")[0];
     const weekAgo = new Date(now.getTime() - 7 * 86400000);
@@ -313,6 +313,13 @@ Deno.serve(async (req) => {
 
     // === NEW AGGREGATIONS ===
 
+    // Language split
+    const languageMap: Record<string, number> = {};
+    data.forEach((d: any) => {
+      const lang = d.language === "en" ? "Anglais" : "Français";
+      languageMap[lang] = (languageMap[lang] || 0) + 1;
+    });
+
     // Device map from user_agent
     const deviceMap: Record<string, number> = {};
     data.forEach((d: any) => {
@@ -410,6 +417,7 @@ Deno.serve(async (req) => {
       beverageMap,
       funnel: { views: totalViews, started: data.length, withSexe, completed: completed.length, withEmail },
       deviceMap,
+      languageMap,
       sourceMap,
       mediumMap,
       campaignMap,

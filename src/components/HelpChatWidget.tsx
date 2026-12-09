@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MessageCircle, X, Send, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 export function HelpChatWidget() {
   const [open, setOpen] = useState(false);
@@ -18,15 +19,15 @@ export function HelpChatWidget() {
     setError("");
 
     if (!form.email.includes("@") || !form.email.includes(".")) {
-      setError("Veuillez entrer un email valide");
+      setError(t("Veuillez entrer un email valide"));
       return;
     }
     if (!form.phone.trim()) {
-      setError("Le téléphone est obligatoire");
+      setError(t("Le téléphone est obligatoire"));
       return;
     }
     if (!form.message.trim()) {
-      setError("Le message est obligatoire");
+      setError(t("Le message est obligatoire"));
       return;
     }
 
@@ -39,7 +40,7 @@ export function HelpChatWidget() {
     });
 
     if (dbError) {
-      setError("Erreur lors de l'envoi. Réessayez.");
+      setError(t("Erreur lors de l'envoi. Réessayez."));
     } else {
       setSent(true);
     }
@@ -70,40 +71,40 @@ export function HelpChatWidget() {
       {open && (
         <div className="fixed bottom-24 right-6 z-50 w-[340px] max-w-[calc(100vw-2rem)] bg-card border border-border rounded-2xl shadow-xl overflow-hidden animate-in slide-in-from-bottom-4 fade-in duration-300">
           <div className="bg-primary text-primary-foreground px-4 py-3">
-            <h3 className="font-semibold text-sm">Besoin d'aide ?</h3>
-            <p className="text-xs opacity-80">Envoyez-nous un message</p>
+            <h3 className="font-semibold text-sm">{t("Besoin d'aide ?")}</h3>
+            <p className="text-xs opacity-80">{t("Envoyez-nous un message")}</p>
           </div>
 
           {sent ? (
             <div className="p-6 text-center space-y-3">
               <CheckCircle className="w-12 h-12 text-primary mx-auto" />
-              <p className="font-semibold text-sm">Message envoyé !</p>
-              <p className="text-xs text-muted-foreground">Nous vous répondrons rapidement par email ou téléphone.</p>
-              <Button size="sm" variant="outline" onClick={handleReset}>Fermer</Button>
+              <p className="font-semibold text-sm">{t("Message envoyé !")}</p>
+              <p className="text-xs text-muted-foreground">{t("Nous vous répondrons rapidement par email ou téléphone.")}</p>
+              <Button size="sm" variant="outline" onClick={handleReset}>{t("Fermer")}</Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="p-4 space-y-3">
               <Input
-                placeholder="Email *"
+                placeholder={t("Email *")}
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm(f => ({ ...f, email: e.target.value }))}
                 required
               />
               <Input
-                placeholder="Téléphone *"
+                placeholder={t("Téléphone *")}
                 type="tel"
                 value={form.phone}
                 onChange={(e) => setForm(f => ({ ...f, phone: e.target.value }))}
                 required
               />
               <Input
-                placeholder="Nom (optionnel)"
+                placeholder={t("Nom (optionnel)")}
                 value={form.name}
                 onChange={(e) => setForm(f => ({ ...f, name: e.target.value }))}
               />
               <Textarea
-                placeholder="Votre message *"
+                placeholder={t("Votre message *")}
                 value={form.message}
                 onChange={(e) => setForm(f => ({ ...f, message: e.target.value }))}
                 rows={3}
@@ -111,7 +112,7 @@ export function HelpChatWidget() {
               />
               {error && <p className="text-xs text-destructive">{error}</p>}
               <Button type="submit" className="w-full" disabled={sending}>
-                {sending ? "Envoi..." : <><Send className="w-4 h-4 mr-2" />Envoyer</>}
+                {sending ? t("Envoi...") : <><Send className="w-4 h-4 mr-2" />{t("Envoyer")}</>}
               </Button>
             </form>
           )}

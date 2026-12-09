@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { DiagnosticData } from "@/types/diagnostic";
 
 export interface HydrationResult {
@@ -143,49 +144,49 @@ const getAjustBoissons = (boissons: any): { total: number; notes: string[] } => 
   const cafeThe = boissons.cafe_the || 0;
   if (cafeThe > 3) {
     total += 150;
-    notes.push("Plus de 3 cafés/thés par jour : pense à augmenter ta consommation d'eau.");
+    notes.push(t("Plus de 3 cafés/thés par jour : pense à augmenter ta consommation d'eau."));
   }
   
   // Café/thé sucré
   const cafeSucre = boissons.cafe_sucre || 0;
   if (cafeSucre >= 2) {
     total += 200;
-    notes.push("Café/thé sucré : privilégiez l'eau ou le café non sucré pour une meilleure hydratation.");
+    notes.push(t("Café/thé sucré : privilégiez l'eau ou le café non sucré pour une meilleure hydratation."));
   }
   
   // Soda/jus sucré
   const sodaJus = (boissons.soda || 0) + (boissons.jus || 0);
   if (sodaJus >= 1) {
     total += 100;
-    notes.push("Sodas et jus sucrés : limitez leur consommation et privilégiez l'eau.");
+    notes.push(t("Sodas et jus sucrés : limitez leur consommation et privilégiez l'eau."));
   }
   
   // Soda 0%
   const sodaZero = boissons.soda_zero || 0;
   if (sodaZero >= 1) {
     total += 100;
-    notes.push("Sodas 0% : sans sucre mais acidifiants, à consommer avec modération.");
+    notes.push(t("Sodas 0% : sans sucre mais acidifiants, à consommer avec modération."));
   }
   
   // Boisson énergisante
   const energisante = boissons.boisson_energisante || 0;
   if (energisante >= 1) {
     total += 150;
-    notes.push("Boissons énergisantes : très sucrées et caféinées, fortement déshydratantes.");
+    notes.push(t("Boissons énergisantes : très sucrées et caféinées, fortement déshydratantes."));
   }
   
   // Vin
   const vin = boissons.vin || 0;
   if (vin >= 1) {
     total += 100;
-    notes.push("L'alcool déshydrate : compensez avec de l'eau. L'abus d'alcool est dangereux pour la santé.");
+    notes.push(t("L'alcool déshydrate : compensez avec de l'eau. L'abus d'alcool est dangereux pour la santé."));
   }
   
   // Bière
   const biere = boissons.biere || 0;
   if (biere >= 1) {
     total += 100;
-    notes.push("La bière est diurétique : pensez à bien vous hydrater.");
+    notes.push(t("La bière est diurétique : pensez à bien vous hydrater."));
   }
   
   return { total, notes };
@@ -287,11 +288,11 @@ export const calculateHydration = (data: DiagnosticData): HydrationResult => {
   let alerte_plafond = "";
   
   if (besoin_total_brut_ml >= 4500 && besoin_total_brut_ml < 5000) {
-    alerte_plafond = "💧 Tes besoins hydriques sont élevés. Pense à t'hydrater régulièrement tout au long de la journée.";
+    alerte_plafond = t("💧 Tes besoins hydriques sont élevés. Pense à t'hydrater régulièrement tout au long de la journée.");
   } else if (besoin_total_brut_ml >= 5000 && besoin_total_brut_ml < PLAFOND_MAX) {
-    alerte_plafond = "⚠️ Tes besoins hydriques sont exceptionnellement élevés en raison de la combinaison de plusieurs facteurs (chaleur, activité physique intense, etc.). Fractionne bien ton hydratation et consulte un professionnel de santé si nécessaire.";
+    alerte_plafond = t("⚠️ Tes besoins hydriques sont exceptionnellement élevés en raison de la combinaison de plusieurs facteurs (chaleur, activité physique intense, etc.). Fractionne bien ton hydratation et consulte un professionnel de santé si nécessaire.");
   } else if (besoin_total_brut_ml >= PLAFOND_MAX) {
-    alerte_plafond = `⚠️ Tes besoins calculés dépassent ${PLAFOND_MAX / 1000}L (${besoin_total_original} mL), ce qui concerne les athlètes de haut niveau en conditions extrêmes. La valeur a été plafonnée à ${PLAFOND_MAX / 1000}L. Un suivi médical sportif est fortement recommandé pour une hydratation personnalisée.`;
+    alerte_plafond = t("⚠️ Tes besoins calculés dépassent {{v1}}L ({{v2}} mL), ce qui concerne les athlètes de haut niveau en conditions extrêmes. La valeur a été plafonnée à {{v1}}L. Un suivi médical sportif est fortement recommandé pour une hydratation personnalisée.", { v1: PLAFOND_MAX / 1000, v2: besoin_total_original });
     besoin_total_brut_ml = PLAFOND_MAX;
     // Recalculer les valeurs nettes avec le plafond
     const ratio = PLAFOND_MAX / besoin_total_original;
@@ -459,81 +460,81 @@ export const calculateHydration = (data: DiagnosticData): HydrationResult => {
     const manque_ml = Math.max(0, besoin_total_ml - hydratation_reelle_ml);
     
     if (pourcentage_besoins >= 90) {
-      notes.push(`💧 Tu es sur la bonne voie avec ${hydratation_reelle_ml} mL d'eau par jour, continue à boire régulièrement tout au long de la journée.`);
+      notes.push(t("💧 Tu es sur la bonne voie avec {{v1}} mL d'eau par jour, continue à boire régulièrement tout au long de la journée.", { v1: hydratation_reelle_ml }));
     } else if (pourcentage_besoins >= 70) {
-      notes.push(`💧 Ton apport en eau représente environ ${pourcentage_besoins}% de tes besoins journaliers. Essaie d'ajouter environ ${manque_ml} mL d'eau pour atteindre ton objectif d'hydratation.`);
+      notes.push(t("💧 Ton apport en eau représente environ {{v1}}% de tes besoins journaliers. Essaie d'ajouter environ {{v2}} mL d'eau pour atteindre ton objectif d'hydratation.", { v1: pourcentage_besoins, v2: manque_ml }));
     } else {
-      notes.push(`💧 Tu as bu ${hydratation_reelle_ml} mL d'eau pure aujourd'hui. Essaie d'ajouter environ ${manque_ml} mL d'eau pour atteindre ton objectif. L'eau reste ton meilleur allié : c'est la seule boisson 100% hydratante.`);
+      notes.push(t("💧 Tu as bu {{v1}} mL d'eau pure aujourd'hui. Essaie d'ajouter environ {{v2}} mL d'eau pour atteindre ton objectif. L'eau reste ton meilleur allié : c'est la seule boisson 100% hydratante.", { v1: hydratation_reelle_ml, v2: manque_ml }));
     }
   }
   
   // 🚻 2. Couleur de l'urine (indicateur uniquement)
   if (urine_couleur <= 3) {
-    notes.push("🚻 La couleur claire de tes urines indique une bonne hydratation actuelle.");
+    notes.push(t("🚻 La couleur claire de tes urines indique une bonne hydratation actuelle."));
   } else if (urine_couleur <= 5) {
-    notes.push("🚻 ⚠️ Tes urines sont légèrement foncées : cela indique que tu es actuellement en début de déshydratation. Bois de l'eau dès maintenant pour corriger cet état.");
+    notes.push(t("🚻 ⚠️ Tes urines sont légèrement foncées : cela indique que tu es actuellement en début de déshydratation. Bois de l'eau dès maintenant pour corriger cet état."));
   } else if (urine_couleur <= 7) {
-    notes.push("🚻 ⚠️ La couleur foncée de tes urines indique que tu es actuellement déshydraté(e). Augmente ta consommation d'eau dès maintenant pour retrouver une hydratation optimale.");
+    notes.push(t("🚻 ⚠️ La couleur foncée de tes urines indique que tu es actuellement déshydraté(e). Augmente ta consommation d'eau dès maintenant pour retrouver une hydratation optimale."));
   } else {
-    notes.push("🚻 ⚠️ Tes urines très foncées signalent une déshydratation importante. Bois de l'eau immédiatement (500-750 mL dans l'heure). Si cette couleur persiste malgré une bonne hydratation, consulte un professionnel de santé.");
+    notes.push(t("🚻 ⚠️ Tes urines très foncées signalent une déshydratation importante. Bois de l'eau immédiatement (500-750 mL dans l'heure). Si cette couleur persiste malgré une bonne hydratation, consulte un professionnel de santé."));
   }
   
   // 💪 3. Crampes et courbatures
   if (crampes === "Non" && courbatures === "Non") {
-    notes.push("💪 Aucun signe musculaire notable : tes apports hydriques et électrolytiques sont bien adaptés.");
+    notes.push(t("💪 Aucun signe musculaire notable : tes apports hydriques et électrolytiques sont bien adaptés."));
   } else if (crampes === "Oui" && courbatures === "Non") {
-    notes.push("💪 De légères crampes peuvent indiquer un petit déficit en magnésium ou sodium. Buvez 250 mL supplémentaires et veillez à consommer des aliments riches en électrolytes.");
+    notes.push(t("💪 De légères crampes peuvent indiquer un petit déficit en magnésium ou sodium. Buvez 250 mL supplémentaires et veillez à consommer des aliments riches en électrolytes."));
   } else if (crampes === "Non" && courbatures === "Oui") {
-    notes.push("💪 Les courbatures peuvent être atténuées par une bonne hydratation qui facilite l'élimination des métabolites. Buvez 250 mL supplémentaires.");
+    notes.push(t("💪 Les courbatures peuvent être atténuées par une bonne hydratation qui facilite l'élimination des métabolites. Buvez 250 mL supplémentaires."));
   } else {
-    notes.push("💪 Des crampes et courbatures fréquentes signalent souvent un déséquilibre hydro-électrolytique. Buvez 500 mL d'eau en plus et privilégiez une boisson contenant sodium, potassium et magnésium. Si les crampes persistent, un avis médical est recommandé.");
+    notes.push(t("💪 Des crampes et courbatures fréquentes signalent souvent un déséquilibre hydro-électrolytique. Buvez 500 mL d'eau en plus et privilégiez une boisson contenant sodium, potassium et magnésium. Si les crampes persistent, un avis médical est recommandé."));
   }
   
   // 🏃 4. Activité physique
   if (sport_pratique === "Oui" && besoins_exercice_ml > 0) {
-    notes.push(`🏃 L'effort augmente tes pertes hydriques : prévois une hydratation adaptée avant, pendant et après l'exercice. Pour cette séance, tes pertes estimées sont d'environ ${besoins_exercice_ml} mL.`);
+    notes.push(t("🏃 L'effort augmente tes pertes hydriques : prévois une hydratation adaptée avant, pendant et après l'exercice. Pour cette séance, tes pertes estimées sont d'environ {{v1}} mL.", { v1: besoins_exercice_ml }));
     
     if (duree_heures > 0) {
       const ml_par_heure = Math.round(besoins_exercice_ml / duree_heures);
-      notes.push(`🏃 En moyenne, cela représente ${ml_par_heure} mL par heure d'effort, à répartir en petites gorgées. Après l'effort, buvez environ 1,5 fois la perte de poids observée pour une récupération optimale.`);
+      notes.push(t("🏃 En moyenne, cela représente {{v1}} mL par heure d'effort, à répartir en petites gorgées. Après l'effort, buvez environ 1,5 fois la perte de poids observée pour une récupération optimale.", { v1: ml_par_heure }));
     }
     
     if (transpiration_echelle >= 7) {
-      notes.push("🏃 Ta transpiration est importante : pense à intégrer une boisson contenant sodium et magnésium. Pour un effort de cette intensité, la consommation d'une solution hypotonique comme Hydratis peut aider à mieux retenir l'eau.");
+      notes.push(t("🏃 Ta transpiration est importante : pense à intégrer une boisson contenant sodium et magnésium. Pour un effort de cette intensité, la consommation d'une solution hypotonique comme Hydratis peut aider à mieux retenir l'eau."));
     }
   }
   
   // 🌡️ 5. Température extérieure
   if (temperature_ext === "> 28°C") {
-    notes.push(`🌡️ Par temps chaud, ajoute ${getAjustTemperatureBasal(temperature_ext)} mL d'eau supplémentaires. Au-delà de 30°C, la transpiration augmente fortement : bois plus souvent, même sans soif. En cas de chaleur ou d'humidité élevée, privilégie des solutions hydratantes riches en électrolytes.`);
+    notes.push(t("🌡️ Par temps chaud, ajoute {{v1}} mL d'eau supplémentaires. Au-delà de 30°C, la transpiration augmente fortement : bois plus souvent, même sans soif. En cas de chaleur ou d'humidité élevée, privilégie des solutions hydratantes riches en électrolytes.", { v1: getAjustTemperatureBasal(temperature_ext) }));
   } else if (temperature_ext === "18-28°C") {
-    notes.push("🌡️ La température ambiante influence directement tes besoins hydriques. Garde le réflexe de boire régulièrement tout au long de la journée.");
+    notes.push(t("🌡️ La température ambiante influence directement tes besoins hydriques. Garde le réflexe de boire régulièrement tout au long de la journée."));
   } else if (temperature_ext === "< 10°C" || temperature_ext === "10-18°C") {
-    notes.push("🌡️ Sous 20°C, tes besoins restent proches de la moyenne, mais garde le réflexe de boire régulièrement.");
+    notes.push(t("🌡️ Sous 20°C, tes besoins restent proches de la moyenne, mais garde le réflexe de boire régulièrement."));
   }
   
   // 💦 6. Transpiration / sensation d'effort
   if (sport_pratique === "Oui") {
     if (transpiration_echelle >= 7) {
-      notes.push("💦 Ta transpiration a été intense : tes besoins dépassent probablement 1 L d'eau pour cette séance. N'oublie pas d'apporter aussi des électrolytes pour reconstituer les pertes en sodium et potassium. La soif est un signal tardif de déshydratation : bois avant de la ressentir.");
+      notes.push(t("💦 Ta transpiration a été intense : tes besoins dépassent probablement 1 L d'eau pour cette séance. N'oublie pas d'apporter aussi des électrolytes pour reconstituer les pertes en sodium et potassium. La soif est un signal tardif de déshydratation : bois avant de la ressentir."));
     } else if (transpiration_echelle >= 4) {
-      notes.push(`💦 Ta sensation de transpiration correspond à une perte modérée : pense à boire environ ${besoins_exercice_ml} mL pendant et après l'effort.`);
+      notes.push(t("💦 Ta sensation de transpiration correspond à une perte modérée : pense à boire environ {{v1}} mL pendant et après l'effort.", { v1: besoins_exercice_ml }));
     } else {
-      notes.push("💦 Même si tu transpires peu, l'eau reste essentielle pour réguler la température corporelle.");
+      notes.push(t("💦 Même si tu transpires peu, l'eau reste essentielle pour réguler la température corporelle."));
     }
   }
   
   // Situation particulière
   if (situation_particuliere?.startsWith("Enceinte")) {
-    notes.push("🤰 Grossesse : privilégiez une hydratation régulière. Consultez un médecin en cas de malaise.");
+    notes.push(t("🤰 Grossesse : privilégiez une hydratation régulière. Consultez un médecin en cas de malaise."));
   }
   
   if (situation_particuliere === "Allaitante") {
-    notes.push("🤱 Allaitement : tes besoins en eau sont augmentés d'environ 700 mL/jour.");
+    notes.push(t("🤱 Allaitement : tes besoins en eau sont augmentés d'environ 700 mL/jour."));
   }
   
   if (metier_physique === "Oui") {
-    notes.push("💼 Métier physique : pense à t'hydrater régulièrement au cours de la journée, même sans sensation de soif.");
+    notes.push(t("💼 Métier physique : pense à t'hydrater régulièrement au cours de la journée, même sans sensation de soif."));
   }
 
   return {

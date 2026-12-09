@@ -50,6 +50,7 @@ Deno.serve(async (req) => {
         sexe: data.sexe ?? null,
         email: data.email ?? null,
         first_name: data.first_name ?? null,
+        ...(data.language === "en" || data.language === "fr" ? { language: data.language } : {}),
       };
     } else {
       // completion
@@ -72,6 +73,7 @@ Deno.serve(async (req) => {
         nb_pastilles_total: data.nb_pastilles_total,
         hydra_rank: data.hydra_rank,
         status: "completed",
+        ...(data.language === "en" || data.language === "fr" ? { language: data.language } : {}),
       };
     }
 

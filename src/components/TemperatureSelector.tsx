@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Thermometer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { t } from "@/lib/i18n";
 interface TemperatureSelectorProps {
   value?: string;
   onSelect: (value: string) => void;
@@ -49,7 +50,7 @@ export const TemperatureSelector = ({
                 <Thermometer className={cn("w-6 h-6", selectedTemp === temp.value ? "text-white" : "text-muted-foreground")} />
               </div>
               <span className={cn("text-sm font-medium", selectedTemp === temp.value ? "text-foreground" : "text-muted-foreground")}>
-                {temp.label}
+                {t(temp.label)}
               </span>
             </div>
             {selectedTemp === temp.value && <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary animate-pulse" />}

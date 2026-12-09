@@ -10,6 +10,7 @@ interface AdminAcquisitionProps {
   data: {
     sourceMap: Record<string, number>;
     deviceMap: Record<string, number>;
+    languageMap?: Record<string, number>;
     pageViews?: {
       viewByUtmSourceMedium?: Record<string, number>;
       conversionRate: number;
@@ -24,6 +25,7 @@ export function AdminAcquisition({ data }: AdminAcquisitionProps) {
     .slice(0, 8);
 
   const deviceData = Object.entries(data.deviceMap).map(([name, value]) => ({ name, value }));
+  const languageData = Object.entries(data.languageMap || {}).map(([name, value]) => ({ name, value }));
 
   const utmCombinedData = (() => {
     const smMap = data.pageViews?.viewByUtmSourceMedium || {};
@@ -79,6 +81,20 @@ export function AdminAcquisition({ data }: AdminAcquisitionProps) {
               <PieChart>
                 <Pie data={deviceData} cx="50%" cy="50%" outerRadius={80} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false}>
                   {deviceData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+        {/* Langue */}
+        <Card>
+          <CardHeader className="pb-2"><CardTitle className="text-sm">Diagnostics par langue (FR / EN)</CardTitle></CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={220}>
+              <PieChart>
+                <Pie data={languageData} cx="50%" cy="50%" outerRadius={80} dataKey="value" label={({ name, value }) => `${name} ${value}`} labelLine={false}>
+                  {languageData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                 </Pie>
                 <Tooltip />
               </PieChart>

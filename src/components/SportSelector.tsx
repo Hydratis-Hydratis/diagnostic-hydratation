@@ -3,6 +3,7 @@ import { Search, X } from "lucide-react";
 import { Input } from "./ui/input";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 interface Sport {
   name: string;
@@ -156,7 +157,7 @@ export const SportSelector = ({ selectedSports: initialSports, onSelect }: Sport
   const [selectedSports, setSelectedSports] = useState<Sport[]>(initialSports || []);
 
   const filteredSports = sportsData.filter(sport =>
-    sport.name.toLowerCase().includes(searchTerm.toLowerCase())
+    (sport.name.toLowerCase().includes(searchTerm.toLowerCase()) || t(sport.name).toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   const handleSelectSport = (sport: Sport) => {
@@ -185,7 +186,7 @@ export const SportSelector = ({ selectedSports: initialSports, onSelect }: Sport
         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
           type="text"
-          placeholder="Rechercher un sport..."
+          placeholder={t("Rechercher un sport...")}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="pl-10"
@@ -195,7 +196,7 @@ export const SportSelector = ({ selectedSports: initialSports, onSelect }: Sport
       {selectedSports.length > 0 && (
         <div className="flex flex-wrap gap-2 p-3 bg-primary/5 rounded-lg border border-primary/20">
           <span className="text-xs font-medium text-muted-foreground w-full mb-1">
-            Sports sélectionnés :
+            {t("Sports sélectionnés :")}
           </span>
           {selectedSports.map((sport) => (
             <Badge
@@ -203,7 +204,7 @@ export const SportSelector = ({ selectedSports: initialSports, onSelect }: Sport
               variant="default"
               className="flex items-center gap-1 pr-1"
             >
-              {sport.name}
+              {t(sport.name)}
               <button
                 type="button"
                 onClick={() => handleRemoveSport(sport.name)}
@@ -234,7 +235,7 @@ export const SportSelector = ({ selectedSports: initialSports, onSelect }: Sport
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <p className="font-medium text-base">{sport.name}</p>
+                      <p className="font-medium text-base">{t(sport.name)}</p>
                       {isSelected && (
                         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                       )}
@@ -245,7 +246,7 @@ export const SportSelector = ({ selectedSports: initialSports, onSelect }: Sport
             </div>
           ) : (
             <div className="p-8 text-center text-muted-foreground text-sm">
-              Aucun sport trouvé
+              {t("Aucun sport trouvé")}
             </div>
           )}
         </div>

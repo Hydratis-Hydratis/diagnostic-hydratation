@@ -22,6 +22,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { t } from "@/lib/i18n";
 
 // Clés localStorage
 const STORAGE_KEYS = {
@@ -257,7 +258,7 @@ export const DiagnosticChat = ({
         setIsTyping(true);
         setTimeout(() => {
           setIsTyping(false);
-          addBotMessage("Bonjour ! Pour te donner ton score d'hydratation et des recommandations personnalisées, voici quelques questions 💦");
+          addBotMessage(t("Bonjour ! Pour te donner ton score d'hydratation et des recommandations personnalisées, voici quelques questions 💦"));
           setShowScreen(true);
         }, 2000);
       }, 800);
@@ -279,7 +280,7 @@ export const DiagnosticChat = ({
       setIsTyping(true);
       setTimeout(() => {
         setIsTyping(false);
-        addBotMessage("Bon retour ! Reprenons là où tu t'étais arrêté. 💧");
+        addBotMessage(t("Bon retour ! Reprenons là où tu t'étais arrêté. 💧"));
         setShowScreen(true);
       }, 1500);
     }, 500);
@@ -326,11 +327,12 @@ export const DiagnosticChat = ({
     if (nextIndex >= questionGroups.length) return "";
     const nextGroup = questionGroups[nextIndex];
     const transitionMessages: { [key: string]: string } = {
-      "Activité physique": "C'est noté 🙂 Passons maintenant à l'activité physique !",
-      "Santé & Conditions": "Super, c'est noté ! 💪 Parlons maintenant de ta santé.",
-      "Habitudes": "Parfait ! ☕ Passons à tes habitudes quotidiennes."
+      "Activité physique": t("C'est noté 🙂 Passons maintenant à l'activité physique !"),
+      "Santé & Conditions": t("Super, c'est noté ! 💪 Parlons maintenant de ta santé."),
+      "Habitudes": t("Parfait ! ☕ Passons à tes habitudes quotidiennes."),
+      "Coordonnées": t("Dernière étape ! 📧")
     };
-    return transitionMessages[nextGroup.step] || `${nextGroup.icon} ${nextGroup.step}\n\nPassons maintenant à la suite.`;
+    return transitionMessages[nextGroup.step] || `${nextGroup.icon} ${t(nextGroup.step)}\n\n${t("Passons maintenant à la suite.")}`;
   };
 
   const addUserMessage = (text: string) => {
@@ -349,19 +351,19 @@ export const DiagnosticChat = ({
     
     // Créer un résumé personnalisé selon l'étape
     if (stepName === "Profil") {
-      const sexe = answers.sexe === "Un homme" ? "un homme" : "une femme";
+      const sexe = answers.sexe === "Un homme" ? t("un homme") : t("une femme");
       const age = answers.age;
       const poids = answers.poids_kg;
       const taille = answers.taille_cm;
       
       if (age && poids && taille) {
-        return `Je suis ${sexe} de ${age} ans, je mesure ${taille} cm et pèse ${poids} kg 👌`;
+        return t("Je suis {{sexe}} de {{age}} ans, je mesure {{taille}} cm et pèse {{poids}} kg 👌", { sexe, age, taille, poids });
       } else if (age && poids) {
-        return `Je suis ${sexe} de ${age} ans et pèse ${poids} kg 👌`;
+        return t("Je suis {{sexe}} de {{age}} ans et pèse {{poids}} kg 👌", { sexe, age, poids });
       }
-      return `Mes informations de profil sont enregistrées.`;
+      return t("Mes informations de profil sont enregistrées.");
     } else if (stepName === "Environnement") {
-      return "Température extérieure notée 🌡️";
+      return t("Température extérieure notée 🌡️");
     } else if (stepName === "Activité physique") {
       const sportPratique = answers.sport_pratique;
       const metierPhysique = answers.metier_physique;
@@ -373,36 +375,36 @@ export const DiagnosticChat = ({
         const transpiration = answers.transpiration;
         
         if (sports && Array.isArray(sports)) {
-          const sportNames = sports.map((s: any) => s.name).join(" et ");
-          let message = `Je pratique ${sportNames}`;
+          const sportNames = sports.map((s: any) => t(s.name)).join(t(" et "));
+          let message = t("Je pratique {{sportNames}}", { sportNames });
           
           if (dureeMinutes && frequence) {
-            message += ` avec des séances de ${dureeMinutes} min, ${frequence.toLowerCase()}`;
+            message += t(" avec des séances de {{dureeMinutes}} min, {{frequence}}", { dureeMinutes, frequence: t(frequence).toLowerCase() });
           } else if (dureeMinutes) {
-            message += ` avec des séances de ${dureeMinutes} min`;
+            message += t(" avec des séances de {{dureeMinutes}} min", { dureeMinutes });
           } else if (frequence) {
-            message += ` ${frequence.toLowerCase()}`;
+            message += ` ${t(frequence).toLowerCase()}`;
           }
           
           if (transpiration) {
-            message += ` et une transpiration de ${transpiration}/10`;
+            message += t(" et une transpiration de {{transpiration}}/10", { transpiration });
           }
           
           if (metierPhysique === "Oui") {
-            message += `. J'ai également un métier physique`;
+            message += t(". J'ai également un métier physique");
           }
           
           message += " 💪";
           return message;
         }
-        return "Mes informations sportives sont enregistrées.";
+        return t("Mes informations sportives sont enregistrées.");
       }
       
       // Cas sans sport
       if (metierPhysique === "Oui") {
-        return "Je ne pratique pas de sport mais j'ai un métier physique 💼";
+        return t("Je ne pratique pas de sport mais j'ai un métier physique 💼");
       }
-      return "Je ne pratique pas de sport et je n'ai pas de métier physique 🙂";
+      return t("Je ne pratique pas de sport et je n'ai pas de métier physique 🙂");
     } else if (stepName === "Santé & Conditions") {
       const couleurUrine = answers.urine_couleur;
       const temperature = answers.temperature_ext;
@@ -412,21 +414,21 @@ export const DiagnosticChat = ({
       const phrases = [];
       
       if (temperature) {
-        phrases.push(`La température extérieure est de ${temperature}`);
+        phrases.push(t("La température extérieure est de {{temperature}}", { temperature: t(String(temperature)) }));
       }
       
       if (couleurUrine) {
-        phrases.push(`ma couleur d'urine est au niveau ${couleurUrine}/8`);
+        phrases.push(t("ma couleur d'urine est au niveau {{couleurUrine}}/8", { couleurUrine }));
       }
       
       if (crampes === "Oui") {
-        phrases.push("je ressens des crampes");
+        phrases.push(t("je ressens des crampes"));
       } else if (crampes === "Non") {
-        phrases.push("je ne ressens pas de crampes");
+        phrases.push(t("je ne ressens pas de crampes"));
       }
       
       if (courbatures === "Oui") {
-        phrases.push("j'ai des courbatures");
+        phrases.push(t("j'ai des courbatures"));
       }
       
       if (phrases.length > 0) {
@@ -434,14 +436,14 @@ export const DiagnosticChat = ({
         let message = phrases[0];
         if (phrases.length > 1) {
           message = phrases.slice(0, -1).join(", ");
-          message += " et " + phrases[phrases.length - 1];
+          message += t(" et ") + phrases[phrases.length - 1];
         }
         return message + " 🩺";
       }
       
-      return "Mes informations de santé sont enregistrées 🩺";
+      return t("Mes informations de santé sont enregistrées 🩺");
     } else if (stepName === "Habitudes") {
-      return "J'ai complété mes boissons quotidiennes habituelles ☕";
+      return t("J'ai complété mes boissons quotidiennes habituelles ☕");
     }
     
     return `✓ ${stepName} complété`;
@@ -634,7 +636,7 @@ export const DiagnosticChat = ({
       setIsTyping(true);
       setTimeout(() => {
         setIsTyping(false);
-        addBotMessage("Bonjour ! Pour te donner ton score d'hydratation et des recommandations personnalisées, voici quelques questions 💦");
+        addBotMessage(t("Bonjour ! Pour te donner ton score d'hydratation et des recommandations personnalisées, voici quelques questions 💦"));
         setShowScreen(true);
       }, 2000);
     }, 800);
@@ -720,8 +722,8 @@ export const DiagnosticChat = ({
                 
                 if (pendingResults) {
                   toast({
-                    title: "Diagnostic terminé !",
-                    description: `Score : ${pendingResults.score}/100 - ${pendingResults.statut}`,
+                    title: t("Diagnostic terminé !"),
+                    description: `${t("Score")} : ${pendingResults.score}/100 - ${t(pendingResults.statut)}`,
                   });
                   console.log("Diagnostic Data:", diagnosticData);
                   console.log("Hydration Results:", pendingResults);
@@ -748,7 +750,7 @@ export const DiagnosticChat = ({
           <div ref={thematicScreenRef} className="pt-4 scroll-mt-4">
             <ThematicScreen
               questions={currentGroup.questions}
-              stepName={`${currentGroup.icon} ${currentGroup.step}`}
+              stepName={`${currentGroup.icon} ${t(currentGroup.step)}`}
               onSubmit={handleScreenSubmit}
               previousAnswers={diagnosticData}
             />
@@ -767,7 +769,7 @@ export const DiagnosticChat = ({
             className="fixed bottom-24 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm animate-message-in touch-manipulation z-50"
           >
             <ChevronDown className="w-4 h-4" />
-            Nouveaux messages
+            {t("Nouveaux messages")}
           </button>
         )}
         </div>
@@ -777,14 +779,14 @@ export const DiagnosticChat = ({
       <AlertDialog open={showResumeDialog} onOpenChange={setShowResumeDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Reprendre le diagnostic ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("Reprendre le diagnostic ?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Tu as un diagnostic en cours. Veux-tu le reprendre là où tu t'étais arrêté ?
+              {t("Tu as un diagnostic en cours. Veux-tu le reprendre là où tu t'étais arrêté ?")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel onClick={handleDeclineResume}>Non</AlertDialogCancel>
-            <AlertDialogAction onClick={handleAcceptResume}>Oui</AlertDialogAction>
+            <AlertDialogCancel onClick={handleDeclineResume}>{t("Non")}</AlertDialogCancel>
+            <AlertDialogAction onClick={handleAcceptResume}>{t("Oui")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

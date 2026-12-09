@@ -2,6 +2,7 @@ import { CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEffect } from "react";
 import confetti from "canvas-confetti";
+import { t } from "@/lib/i18n";
 
 interface ProgressIndicatorProps {
   current: number;
@@ -58,7 +59,7 @@ export const ProgressIndicator = ({ current, total, steps, onStepClick, compact 
         <div className={cn("space-y-1 sm:space-y-2", compact && "hidden sm:block")}>
           <div className="flex justify-between items-center">
             <span className="text-xs font-medium text-muted-foreground">
-              Étape {current + 1} sur {total}
+              {t("Étape {{n}} sur {{total}}", { n: current + 1, total })}
             </span>
             <span className="text-xs font-semibold text-primary">
               {Math.round(percentage)}%
@@ -108,7 +109,7 @@ export const ProgressIndicator = ({ current, total, steps, onStepClick, compact 
                       : "text-muted-foreground"
                   )}
                 >
-                  {step}
+                  {t(step)}
                 </span>
               </div>
             ))}

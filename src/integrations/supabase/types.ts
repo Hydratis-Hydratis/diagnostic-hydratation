@@ -29,6 +29,7 @@ export type Database = {
           hydratation_reelle_ml: number | null
           hydration_status: string | null
           id: string
+          language: string
           last_seen_question: string | null
           last_seen_step: string | null
           nb_pastilles_basal: number | null
@@ -56,6 +57,7 @@ export type Database = {
           hydratation_reelle_ml?: number | null
           hydration_status?: string | null
           id?: string
+          language?: string
           last_seen_question?: string | null
           last_seen_step?: string | null
           nb_pastilles_basal?: number | null
@@ -82,6 +84,7 @@ export type Database = {
           hydratation_reelle_ml?: number | null
           hydration_status?: string | null
           id?: string
+          language?: string
           last_seen_question?: string | null
           last_seen_step?: string | null
           nb_pastilles_basal?: number | null
