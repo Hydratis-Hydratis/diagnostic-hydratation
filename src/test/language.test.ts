@@ -15,6 +15,9 @@ describe("detectLanguage", () => {
   it("manual choice beats referrer", () => {
     expect(detectLanguage({ stored: "fr", referrer: "https://www.hydratis.co/en-gb/" })).toBe("fr");
   });
+  it("/en-gb path beats a stored French choice", () => {
+    expect(detectLanguage({ pathname: "/en-gb", stored: "fr" })).toBe("en");
+  });
   it("defaults to French", () => {
     expect(detectLanguage({})).toBe("fr");
   });

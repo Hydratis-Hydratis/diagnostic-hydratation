@@ -24,6 +24,11 @@ i18n.use(initReactI18next).init({
   returnEmptyString: false,
 });
 
+// Embedded via /en-gb (e.g. hydratis.co English page iframe): remember English for the whole journey.
+if (typeof window !== "undefined" && /^\/en(-gb)?(\/|$)/i.test(window.location.pathname)) {
+  try { localStorage.setItem(LANG_STORAGE_KEY, "en"); } catch { /* ignore */ }
+}
+
 if (typeof document !== "undefined") document.documentElement.lang = currentLang;
 
 export const t = (key: string, vars?: Record<string, unknown>): string => i18n.t(key, vars) as string;
